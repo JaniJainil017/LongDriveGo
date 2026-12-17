@@ -1,0 +1,70 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0E4D47">
+  <title>{% block title %}LongDriveGo — Your journey, your way{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: {
+      navy: '#0E4D47', gold: '#8C6A1F', rust: '#B4552B'
+    }}}};
+  </script>
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="min-h-screen bg-stone-50 text-slate-800 antialiased flex flex-col">
+  <header class="bg-navy text-white shadow-md">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8" aria-label="Main navigation">
+      <a class="text-xl font-bold tracking-tight" href="/" aria-label="LongDriveGo home">LongDrive<span class="text-amber-300">Go</span></a>
+      <button class="rounded border border-white/40 px-3 py-2 text-sm sm:hidden" type="button" aria-expanded="false" aria-controls="main-menu" onclick="const m=document.getElementById('main-menu');const open=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',String(!open));m.classList.toggle('hidden',open)">Menu</button>
+      <div id="main-menu" class="hidden absolute left-0 right-0 top-[60px] z-10 flex flex-col gap-4 bg-navy px-5 py-5 sm:static sm:flex sm:flex-row sm:items-center sm:gap-7 sm:bg-transparent sm:p-0">
+        <a class="text-sm hover:text-amber-200" href="#fleet">Explore cars</a>
+        <a class="text-sm hover:text-amber-200" href="#how-it-works">How it works</a>
+        <a class="rounded bg-amber-300 px-4 py-2 text-sm font-semibold text-navy hover:bg-amber-200" href="#book">Book a ride</a>
+      </div>
+    </nav>
+  </header>
+  <main class="mx-auto w-full max-w-7xl flex-1 px-5 py-12 sm:px-8">{% block content %}
+    <section class="rounded-3xl bg-navy px-7 py-14 text-white sm:px-14 sm:py-20">
+      <p class="mb-3 text-sm font-semibold uppercase tracking-[.2em] text-amber-300">Go farther, feel closer</p>
+      <h1 class="max-w-2xl text-4xl font-bold leading-tight sm:text-6xl">The right car for every road.</h1>
+      <p class="mt-5 max-w-xl text-base text-white/80 sm:text-lg">Find a comfortable ride, choose your pickup hub, and make the journey yours.</p>
+      <a id="book" class="mt-8 inline-flex rounded-lg bg-amber-300 px-6 py-3 font-semibold text-navy hover:bg-amber-200" href="#fleet">Find your car</a>
+    </section>
+    <section id="how-it-works" class="py-14 text-center"><h2 class="text-2xl font-bold text-navy">A smoother way to get there</h2><p class="mt-3 text-slate-600">Choose a car, pick it up, and enjoy the drive.</p></section>
+    <section id="fleet" class="scroll-mt-8 py-8" aria-labelledby="fleet-heading">
+      <div class="mb-7 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div><p class="text-sm font-semibold uppercase tracking-widest text-rust">Ready when you are</p><h2 id="fleet-heading" class="mt-1 text-3xl font-bold text-navy">Explore our cars</h2></div>
+        <p class="text-sm text-slate-600">Choose a ride that fits your next trip.</p>
+      </div>
+      {% if cars %}
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {% for car in cars %}
+            <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+              <div class="flex h-40 items-center justify-center bg-emerald-50 text-6xl" aria-hidden="true">🚗</div>
+              <div class="p-5">
+                <p class="text-sm text-slate-500">{{ car.year }} · {{ car.seats }} seats</p>
+                <h3 class="mt-1 text-xl font-bold text-navy">{{ car.make }} {{ car.model }}</h3>
+                <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-4">
+                  <p><span class="text-lg font-bold text-navy">₹{{ car.daily_rate }}</span><span class="text-sm text-slate-500"> / day</span></p>
+                  <a class="rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-900" href="#book">Book this car</a>
+                </div>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="rounded-2xl border border-dashed border-emerald-900/30 bg-white px-6 py-10 text-center">
+          <p class="text-4xl" aria-hidden="true">🚙</p>
+          <h3 class="mt-3 text-xl font-semibold text-navy">Our cars are being added</h3>
+          <p class="mx-auto mt-2 max-w-md text-slate-600">There aren’t any available cars to show just yet. Please check back soon.</p>
+        </div>
+      {% endif %}
+    </section>
+  {% endblock %}</main>
+  <footer class="bg-slate-900 text-slate-300"><div class="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-7 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-8"><a class="font-semibold text-white" href="/">LongDriveGo</a><p>Thoughtful rides for the road ahead.</p><p>&copy; {% now "Y" %} LongDriveGo</p></div></footer>
+</body>
+</html>
